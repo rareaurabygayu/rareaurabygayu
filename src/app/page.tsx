@@ -279,7 +279,11 @@ export default function Home() {
               {[...featuredProducts, ...featuredProducts].map((product, index) => (
                 <div key={`${product.id}-${index}`} className={styles.productCardMarquee}>
                   <Link href={`/products/${product.id}`} className={styles.imageWrapper}>
-                    <Image src={product.image} alt={product.title} width={600} height={600} className={styles.productImage} unoptimized />
+                    {product.image.match(/\.(mp4|webm)$/i) ? (
+                      <video src={product.image} autoPlay loop muted playsInline className={styles.productImage} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    ) : (
+                      <Image src={product.image} alt={product.title} width={600} height={600} className={styles.productImage} unoptimized />
+                    )}
                   </Link>
                   <Link href={`/products/${product.id}`}>
                     <h4 className={styles.productTitle}>{product.title}</h4>

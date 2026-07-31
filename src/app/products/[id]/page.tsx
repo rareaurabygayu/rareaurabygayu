@@ -179,14 +179,26 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
               initial="hidden"
               animate={mainImage.inView ? "visible" : "hidden"}
             >
-              <Image
-                src={product.images[activeImage]}
-                alt={product.title}
-                width={800}
-                height={800}
-                className={styles.image}
-                unoptimized
-              />
+              {product.images[activeImage]?.match(/\.(mp4|webm)$/i) ? (
+                <video
+                  src={product.images[activeImage]}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className={styles.image}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              ) : (
+                <Image
+                  src={product.images[activeImage]}
+                  alt={product.title}
+                  width={800}
+                  height={800}
+                  className={styles.image}
+                  unoptimized
+                />
+              )}
             </motion.div>
             <motion.div
               ref={thumbnails.ref}
@@ -202,7 +214,11 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
                   onClick={() => setActiveImage(index)}
                   variants={staggerItem}
                 >
-                  <Image src={img} alt={`View ${index + 1}`} width={100} height={100} unoptimized />
+                  {img.match(/\.(mp4|webm)$/i) ? (
+                    <video src={img} muted playsInline className={styles.image} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  ) : (
+                    <Image src={img} alt={`View ${index + 1}`} width={100} height={100} unoptimized />
+                  )}
                 </motion.button>
               ))}
             </motion.div>

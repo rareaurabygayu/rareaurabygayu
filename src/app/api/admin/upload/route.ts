@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
     // Upload to Cloudinary using stream
     const uploadResult = await new Promise((resolve, reject) => {
       const uploadStream = cloudinary.uploader.upload_stream(
-        { folder: "rare_aura_uploads" },
+        { folder: "rare_aura_uploads", resource_type: "auto" },
         (error, result) => {
           if (error) return reject(error);
           resolve(result);

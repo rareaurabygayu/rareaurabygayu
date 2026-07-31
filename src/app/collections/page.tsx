@@ -207,14 +207,18 @@ function CollectionsPageContent() {
                   <motion.div key={product.id} variants={staggerItem} style={{ height: '100%' }}>
                     <Link href={`/products/${product.id}`} className={styles.productCard}>
                       <div className={styles.imageWrapper}>
-                        <Image
-                          src={product.image}
-                          alt={product.title}
-                          width={600}
-                          height={600}
-                          className={styles.productImage}
-                          unoptimized
-                        />
+                        {product.image.match(/\.(mp4|webm)$/i) ? (
+                          <video src={product.image} autoPlay loop muted playsInline className={styles.productImage} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        ) : (
+                          <Image
+                            src={product.image}
+                            alt={product.title}
+                            width={600}
+                            height={600}
+                            className={styles.productImage}
+                            unoptimized
+                          />
+                        )}
                       </div>
                       <span className={styles.productCat}>{product.category}</span>
                       <h4 className={styles.productTitle}>{product.title}</h4>

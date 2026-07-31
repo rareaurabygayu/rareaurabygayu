@@ -1,0 +1,328 @@
+.shopPage {
+  padding: 20px 0 80px;
+  min-height: 80vh;
+  background-color: var(--background);
+}
+
+.shopHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.title {
+  font-size: 48px;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #aaa;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Layout */
+.shopLayout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  position: sticky;
+  top: 100px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.filterSection {
+  margin-bottom: 30px;
+}
+
+.filterSection:last-child {
+  margin-bottom: 0;
+}
+
+.filterTitle {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  font-size: 15px;
+  color: #bbb;
+  transition: color 0.2s ease;
+}
+
+.checkboxLabel:hover {
+  color: #fff;
+}
+
+/* Custom Checkbox */
+.checkbox {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.customCheckbox {
+  height: 18px;
+  width: 18px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  margin-right: 12px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.checkboxLabel:hover input ~ .customCheckbox {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.checkboxLabel input:checked ~ .customCheckbox {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.customCheckbox:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 2px;
+  width: 4px;
+  height: 9px;
+  border: solid #1a0b2e;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkboxLabel input:checked ~ .customCheckbox:after {
+  display: block;
+}
+
+.labelText {
+  user-select: none;
+}
+
+/* Main Content */
+.mainContent {
+  width: 100%;
+}
+
+.resultsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.resultsCount {
+  font-size: 15px;
+  color: #888;
+}
+
+.dropdown {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ccc;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+
+.dropdown:focus {
+  border-color: var(--color-primary);
+}
+
+.dropdown option {
+  background-color: #1a0b2e;
+  color: #fff;
+}
+
+/* Product Grid */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  group: true;
+  transition: transform 0.3s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background-color: #24103e;
+}
+
+.productImage {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.productCard:hover .productImage {
+  transform: scale(1.05);
+}
+
+.productInfo {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.productCategory {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.productTitle {
+  font-size: 16px;
+  color: #fff;
+  margin: 0 0 8px 0;
+  font-weight: 400;
+}
+
+.productPrice {
+  font-size: 15px;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin: 0 0 12px 0;
+}
+
+.addToCartBtn {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: auto;
+}
+
+.addToCartBtn:hover {
+  background-color: var(--color-primary);
+  color: #1a0b2e;
+}
+
+/* Empty State */
+.noResults {
+  text-align: center;
+  padding: 60px 0;
+  color: #aaa;
+}
+
+.noResults p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.clearButton {
+  background: var(--color-primary);
+  color: #1a0b2e;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.clearButton:hover {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+  .shopLayout {
+    grid-template-columns: 220px 1fr;
+    gap: 30px;
+  }
+  
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .shopLayout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .sidebar {
+    position: static;
+    padding: 20px;
+  }
+  
+  .filterSection {
+    margin-bottom: 20px;
+  }
+  
+  .resultsHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .title {
+    font-size: 36px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .productGrid {
+    grid-template-columns: 1fr;
+  }
+}

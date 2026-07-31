@@ -1,0 +1,72 @@
+.floatingMusicBtn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 14px;
+  background: rgba(10, 6, 18, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 30px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.floatingMusicBtn:hover {
+  background: rgba(18, 10, 30, 0.95);
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(212, 175, 55, 0.15);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d4af37;
+  transition: transform 0.3s ease;
+}
+
+.floatingMusicBtn:hover .iconWrapper {
+  transform: scale(1.1);
+}
+
+.playing .iconWrapper {
+  animation: pulse 2s infinite alternate;
+}
+
+.label {
+  letter-spacing: 0.03em;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.floatingMusicBtn:hover .label {
+  opacity: 1;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.4)); }
+  100% { transform: scale(1.15); filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.8)); }
+}
+
+@media (max-width: 768px) {
+  .floatingMusicBtn {
+    bottom: 100px; /* moved up to clear the MobileBottomNav */
+    left: 16px;
+    padding: 8px 12px;
+  }
+  
+  .label {
+    display: none; /* Hide text on small screens, keep only icon */
+  }
+}

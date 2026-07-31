@@ -1,0 +1,58 @@
+.policyPage {
+  padding-bottom: 100px;
+  min-height: 80vh;
+}
+
+.policyContainer { max-width: 800px; }
+
+.header {
+  text-align: center;
+  padding: 60px 0 50px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+
+.title { font-size: 44px; margin-bottom: 14px; }
+
+.subtitle {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  margin: 0;
+}
+
+.faqList { display: flex; flex-direction: column; gap: 16px; }
+
+.faqItem {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 28px 32px;
+  transition: border-color 0.2s ease;
+}
+
+.faqItem:hover { border-color: rgba(212,175,55,0.25); }
+
+.faqQ {
+  font-size: 17px;
+  font-weight: 500;
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+
+.faqA {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .title { font-size: 32px; }
+  .faqItem { padding: 20px; }
+}

@@ -1,0 +1,461 @@
+.antiTarnishSection {
+  position: relative;
+  background-color: #1a1a1a;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  padding: var(--spaced-section) 0;
+  overflow: hidden;
+}
+
+.backgroundsContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.backgroundImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: left center;
+  transition: opacity 0.5s ease;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.4) 100%);
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+.leftContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 400px;
+}
+
+.subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #eeeeee;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  max-width: 500px;
+  margin-bottom: 40px;
+  
+  /* Shimmer Effect Styles */
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+  
+  /* Use filter for shadow since text is transparent */
+  filter: drop-shadow(2px 2px 10px rgba(0, 0, 0, 0.6));
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.whyChooseLink {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  margin-top: auto;
+}
+
+.whyChooseLink:hover {
+  color: #fff;
+}
+
+.rightContent {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.carouselContainer {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Decorative frame wrapper */
+.cardFrame {
+  position: relative;
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 4px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(212, 175, 55, 0.15),
+    0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Corner accents */
+.cardFrame::before,
+.cardFrame::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #d4af37;
+  border-style: solid;
+  z-index: 5;
+}
+
+.cardFrame::before {
+  top: -2px;
+  left: -2px;
+  border-width: 2px 0 0 2px;
+  border-radius: 3px 0 0 0;
+}
+
+.cardFrame::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 3px 0;
+}
+
+/* Extra corner accents via inner spans */
+.cornerTR,
+.cornerBL {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #d4af37;
+  border-style: solid;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cornerTR {
+  top: -2px;
+  right: -2px;
+  border-width: 2px 2px 0 0;
+  border-radius: 0 3px 0 0;
+}
+
+.cornerBL {
+  bottom: -2px;
+  left: -2px;
+  border-width: 0 0 2px 2px;
+  border-radius: 0 0 0 3px;
+}
+
+.productCard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.imageWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.productImage {
+  object-fit: cover;
+}
+
+.badges {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.quickView {
+  background-color: #fff;
+  color: #000;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.statusBadge {
+  background-color: #fff;
+  color: #000;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.dotRed {
+  width: 6px;
+  height: 6px;
+  background-color: #ff3b30;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotGreen {
+  width: 6px;
+  height: 6px;
+  background-color: #34c759;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.infoPill {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  right: 25px;
+  background-color: #fff;
+  border-radius: 30px;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.pillLeft {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-right: 10px;
+}
+
+.vendor {
+  font-size: 10px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pillRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 70px;
+}
+
+.currencyLabel {
+  font-size: 11px;
+  color: #e54242;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e54242;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.originalPriceWrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.currencyLabelSmall {
+  font-size: 9px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.originalPrice {
+  font-size: 11px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.cartButton {
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  width: 50px;
+  height: 50px;
+  background-color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+
+.cartButton:hover {
+  transform: scale(1.05);
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.navButton:hover {
+  background-color: #f0f0f0;
+}
+
+.prevButton {
+  left: -20px;
+}
+
+.nextButton {
+  right: -20px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.activeDot {
+  background-color: #fff;
+}
+
+@media screen and (max-width: 1024px) {
+  .title {
+    font-size: 40px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .backgroundOverlay {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 50%, rgba(0, 0, 0, 0.5) 100%);
+  }
+
+  .leftContent {
+    min-height: auto;
+    gap: 30px;
+  }
+  
+  .rightContent {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .title {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .prevButton {
+    left: -10px;
+  }
+  
+  .nextButton {
+    right: -10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .title {
+    font-size: 26px;
+  }
+  .prevButton, .nextButton {
+    display: none;
+  }
+}

@@ -1,0 +1,151 @@
+.aboutPage {
+  padding-bottom: 100px;
+  min-height: 80vh;
+  color: #fff;
+}
+
+.aboutContainer {
+  max-width: 900px;
+}
+
+.heroSection {
+  text-align: center;
+  padding: 60px 0 50px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #d4af37;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 52px;
+  color: #fff;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: rgba(255,255,255,0.6);
+  margin: 0;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 70px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(14, 5, 24, 0.7) 100%);
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 70px;
+}
+
+.storyCard {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.15);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.storyCard:hover {
+  border-color: rgba(212,175,55,0.4);
+  background: rgba(212,175,55,0.05);
+}
+
+.storyIcon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.storyCard h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #d4af37;
+}
+
+.storyCard p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+}
+
+.textContent {
+  max-width: 720px;
+  margin: 0 auto 70px;
+  font-size: 16px;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.8);
+}
+
+.paragraph { margin-bottom: 22px; }
+
+.highlight {
+  text-align: center;
+  font-size: 18px;
+  color: #d4af37;
+  font-weight: 500;
+  padding: 30px;
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 12px;
+  background: rgba(212,175,55,0.04);
+  margin-top: 40px;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 40px 30px;
+}
+
+.stat {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statNum {
+  font-size: 32px;
+  font-weight: 600;
+  color: #d4af37;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.5px;
+}
+
+@media screen and (max-width: 768px) {
+  .title { font-size: 36px; }
+  .storyGrid { grid-template-columns: 1fr; }
+  .statsRow { grid-template-columns: repeat(2, 1fr); }
+  .imageWrapper { height: 280px; }
+}

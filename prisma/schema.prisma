@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  password  String?
+  createdAt DateTime @default(now())
+}
+
+model InstagramPost {
+  id        String   @id @default(cuid())
+  url       String   @unique
+  embedCode String?
+  createdAt DateTime @default(now())
+  videoUrl  String?
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  category  String
+  price     Float
+  stock     Int
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  images    String?
+  orderItems OrderItem[]
+}
+
+model SiteImage {
+  id        String  @id
+  key       String  @unique(map: "sqlite_autoindex_SiteImage_2")
+  url       String
+  label     String
+  section   String
+  updatedAt String
+}
+
+model SiteSession {
+  id          String   @id @default(cuid())
+  anonymousId String
+  leadName    String?
+  currentPath String?
+  lastActive  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  events      SiteEvent[]
+}
+
+model SiteEvent {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     SiteSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  eventType   String   // e.g., "page_view", "click"
+  path        String
+  targetInfo  String?  // JSON string or simple description
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id                   String      @id @default(cuid())
+  customerName         String
+  customerPhone        String
+  shippingAddress      String?
+  customerPincode      String?
+  customerCity         String?
+  customerState        String?
+  shippingCost         Float       @default(0)
+  totalAmount          Float
+  status               String      @default("PENDING") // PENDING, SHIPPED, DELIVERED, CANCELLED
+  shiprocketOrderId    String?
+  shiprocketShipmentId String?
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+  items                OrderItem[]
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity    Int
+  priceAtTime Float    // The price of the product when it was ordered
+}

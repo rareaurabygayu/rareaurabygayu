@@ -1,0 +1,386 @@
+/* ── Shared container ─────────────────────────────────────────────── */
+.loaderContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at 60% 40%, #2a0e4a 0%, #0e0518 60%, #000 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  overflow: hidden;
+}
+
+.cursorGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--mouse-x) var(--mouse-y),
+    rgba(212, 175, 55, 0.1),
+    transparent 40%
+  );
+  z-index: 1;
+}
+
+/* ── GATE PHASE ───────────────────────────────────────────────────── */
+.gate {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: gateFadeIn 1s ease forwards;
+}
+
+@keyframes gateFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.gateOut {
+  animation: gateOut 0.7s ease forwards !important;
+}
+
+@keyframes gateOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.06); }
+}
+
+/* Floating gold particles */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #d4af37;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translateY(0) scale(1); }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-100vh) scale(0.4); }
+}
+
+.gateContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  z-index: 2;
+  position: relative;
+}
+
+/* Tagline */
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.taglineLine {
+  display: block;
+  width: clamp(20px, 10vw, 60px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, #d4af37);
+}
+
+.taglineLine:last-child {
+  background: linear-gradient(to left, transparent, #d4af37);
+}
+
+.taglineText {
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.8);
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Start button */
+.startBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+
+.startBtnInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px min(52px, 8vw);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  border-radius: 60px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.03) 100%);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.startBtn:hover .startBtnInner {
+  border-color: #d4af37;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.25), inset 0 0 20px rgba(212, 175, 55, 0.06);
+  transform: scale(1.03);
+}
+
+/* Ripple sweep on hover */
+.startBtnRipple {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(212,175,55,0.15) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: none;
+}
+
+.startBtn:hover .startBtnRipple {
+  animation: sweep 0.6s ease forwards;
+}
+
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
+
+/* Pulse ring around button */
+.startBtn::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 70px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.startBtn::after {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 80px;
+  border: 1px solid rgba(212, 175, 55, 0.07);
+  animation: pulse 2.5s ease-in-out 0.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.03); }
+}
+
+.gateHint {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.25);
+  margin: 0;
+}
+
+/* ── LOADING PHASE ────────────────────────────────────────────────── */
+.loaderContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: min(400px, 90vw);
+  z-index: 2;
+  position: relative;
+  animation: gateFadeIn 0.5s ease forwards;
+}
+
+.logoWrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.shimmerLogo {
+  max-width: 100%;
+  height: auto;
+  mask-image: linear-gradient(
+    -60deg,
+    rgba(0, 0, 0, 0.4) 30%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.4) 70%
+  );
+  mask-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0%   { mask-position: 200% 0; }
+  100% { mask-position: -200% 0; }
+}
+
+.loadingInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  padding: 0 5px;
+  margin-bottom: -15px;
+}
+
+.messageWrapper {
+  height: 20px;
+  overflow: hidden;
+}
+
+.loadingMessage {
+  margin: 0;
+  font-size: 13px;
+  color: #a0a0a0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: slideUpFade 0.5s ease-out forwards;
+}
+
+@keyframes slideUpFade {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.percentage {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d4af37;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressBarContainer {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #a07a1a, #d4af37, #f5e17a, #d4af37);
+  background-size: 200% 100%;
+  animation:
+    fillBar 5s cubic-bezier(0.4, 0, 0.2, 1) forwards,
+    shimmerBar 1.8s linear infinite;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+  border-radius: 4px;
+}
+
+@keyframes fillBar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@keyframes shimmerBar {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.progressGlow {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+  animation: flowGlow 1.5s infinite linear;
+}
+
+@keyframes flowGlow {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.skipContainer {
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.skipButton {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(212,175,55,0.4);
+  padding: 8px 24px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 30px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.skipButton.showSkip {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.skipButton:hover {
+  background: rgba(212,175,55,0.1);
+  border-color: #d4af37;
+  box-shadow: 0 0 15px rgba(212,175,55,0.2);
+}
+
+@media screen and (max-width: 480px) {
+  .gateContent {
+    gap: 20px;
+    padding: 0 16px;
+  }
+  .taglineText {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+  .tagline {
+    gap: 8px;
+  }
+  .startBtnInner {
+    padding: 14px 28px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+  .gateHint {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .loaderContent {
+    gap: 20px;
+  }
+}
+

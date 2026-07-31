@@ -3,6 +3,7 @@ import styles from "./admin.module.css";
 import FeedManager from "@/components/admin/FeedManager";
 import { DollarSign, ShoppingBag, Users, Activity, FileText, Package } from "lucide-react";
 import Link from "next/link";
+import StorageIndicator from "@/components/admin/StorageIndicator";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -88,6 +89,8 @@ export default async function AdminDashboard() {
             {productCount > 0 ? `↑ ${productCount} products live` : "Add products to get started"}
           </span>
         </div>
+
+        <StorageIndicator />
       </div>
 
       {/* ── Recent Products Panel ── */}

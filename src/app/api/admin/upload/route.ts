@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
+import { bucket } from "@/lib/firebaseAdmin";
 
 export async function POST(req: NextRequest) {
   try {
@@ -19,17 +18,28 @@ export async function POST(req: NextRequest) {
 
     // Build unique filename
     const ext = file.name.split(".").pop() || "png";
-    const filename = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const filename = `uploads/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
 
-    // Ensure /public/uploads/ exists
-    const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadsDir, { recursive: true });
-
-    // Write file
+    // Upload to Firebase Storage
     const buffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(path.join(uploadsDir, filename), buffer);
+    const fileRef = bucket.file(filename);
+    
+    await fileRef.save(buffer, {
+      metadata: {
+        contentType: file.type,
+      },
+    });
 
-    return NextResponse.json({ url: `/uploads/${filename}` });
+    // Make the file publicly accessible (if bucket isn't public by default)
+    // await fileRef.makePublic(); // Firebase Admin SDK on some setups allows this, or use signed URLs. 
+    // Usually Firebase Storage allows generating a public URL if the bucket is configured, or we can use getSignedUrl for long-lived access.
+    // For simplicity, we can construct the public URL for Firebase Storage (assuming read access is public).
+    
+    // Construct public URL. Format: https://firebasestorage.googleapis.com/v0/b/[BUCKET_NAME]/o/[URL_ENCODED_PATH]?alt=media
+    const bucketName = bucket.name;
+    const publicUrl = `https://firebasestorage.googleapis.com/v0/b/${bucketName}/o/${encodeURIComponent(filename)}?alt=media`;
+
+    return NextResponse.json({ url: publicUrl });
   } catch (error) {
     console.error("Upload error:", error);
     return NextResponse.json({ error: "Upload failed" }, { status: 500 });

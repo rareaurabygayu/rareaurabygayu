@@ -1,26 +1,24 @@
 import { NextResponse } from "next/server";
-import { bucket } from "@/lib/firebaseAdmin";
+import cloudinary from "@/lib/cloudinary";
 
 export async function GET() {
   try {
-    // Note: getFiles can be slow if there are thousands of files.
-    // For large buckets, you'd want to use Cloud Monitoring API or cache this.
-    const [files] = await bucket.getFiles();
+    const usage = await cloudinary.api.usage();
     
-    let totalBytes = 0;
-    files.forEach(file => {
-      const size = parseInt(file.metadata.size as string || "0", 10);
-      totalBytes += size;
-    });
-
-    const limitBytes = 5 * 1024 * 1024 * 1024; // 5GB Free Tier limit
+    // Cloudinary returns usage in bytes in usage.storage.usage
+    const totalBytes = usage.storage?.usage || 0;
+    // The limit in usage.storage.limit, but if missing we assume 25GB
+    const limitBytes = usage.storage?.limit || (25 * 1024 * 1024 * 1024);
+    
     const usedPercentage = Math.min((totalBytes / limitBytes) * 100, 100);
 
     return NextResponse.json({
       totalBytes,
       limitBytes,
       usedPercentage,
-      fileCount: files.length,
+      // Cloudinary usage doesn't easily expose a total file count without a separate search query
+      // For now we omit file count or set it to "N/A"
+      fileCount: "N/A", 
       configured: true,
     });
   } catch (error) {

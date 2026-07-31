@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { bucket } from "@/lib/firebaseAdmin";
+import cloudinary from "@/lib/cloudinary";
 
 export async function POST(req: NextRequest) {
   try {
@@ -16,28 +16,22 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid file type. Only JPG, PNG, WebP, GIF, SVG, MP4, WebM allowed." }, { status: 400 });
     }
 
-    // Build unique filename
-    const ext = file.name.split(".").pop() || "png";
-    const filename = `uploads/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-
-    // Upload to Firebase Storage
     const buffer = Buffer.from(await file.arrayBuffer());
-    const fileRef = bucket.file(filename);
-    
-    await fileRef.save(buffer, {
-      metadata: {
-        contentType: file.type,
-      },
+
+    // Upload to Cloudinary using stream
+    const uploadResult = await new Promise((resolve, reject) => {
+      const uploadStream = cloudinary.uploader.upload_stream(
+        { folder: "rare_aura_uploads" },
+        (error, result) => {
+          if (error) return reject(error);
+          resolve(result);
+        }
+      );
+      uploadStream.end(buffer);
     });
 
-    // Make the file publicly accessible (if bucket isn't public by default)
-    // await fileRef.makePublic(); // Firebase Admin SDK on some setups allows this, or use signed URLs. 
-    // Usually Firebase Storage allows generating a public URL if the bucket is configured, or we can use getSignedUrl for long-lived access.
-    // For simplicity, we can construct the public URL for Firebase Storage (assuming read access is public).
-    
-    // Construct public URL. Format: https://firebasestorage.googleapis.com/v0/b/[BUCKET_NAME]/o/[URL_ENCODED_PATH]?alt=media
-    const bucketName = bucket.name;
-    const publicUrl = `https://firebasestorage.googleapis.com/v0/b/${bucketName}/o/${encodeURIComponent(filename)}?alt=media`;
+    // @ts-ignore
+    const publicUrl = uploadResult.secure_url;
 
     return NextResponse.json({ url: publicUrl });
   } catch (error) {

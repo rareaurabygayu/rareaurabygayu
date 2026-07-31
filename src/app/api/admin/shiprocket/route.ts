@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import db from '@/lib/prisma';
+import db from '@/lib/db';
 import { createShiprocketOrder } from '@/lib/shiprocket';
 
 export async function POST(request: Request) {
@@ -10,16 +10,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Order ID is required' }, { status: 400 });
     }
 
-    const order = await db.order.findUnique({
-      where: { id: orderId },
-      include: {
-        items: {
-          include: {
-            product: true,
-          }
-        }
-      }
+    const orderRes = await db.execute({
+      sql: 'SELECT * FROM orders WHERE id = ?',
+      args: [orderId]
     });
+    const order: any = orderRes.rows[0];
 
     if (!order) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 });
@@ -29,14 +24,26 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Order is already synced with Shiprocket' }, { status: 400 });
     }
 
+    const itemsRes = await db.execute({
+      sql: `
+        SELECT oi.*, p.name as productName 
+        FROM order_items oi
+        JOIN products p ON p.id = oi.productId
+        WHERE oi.orderId = ?
+      `,
+      args: [orderId]
+    });
+
     // Prepare payload
     // A robust integration would have actual customer addresses, but we'll use placeholder details if missing
-    const [firstName, ...lastNameParts] = order.customerName.split(' ');
+    const [firstName, ...lastNameParts] = (order.customerName as string || '').split(' ');
     const lastName = lastNameParts.join(' ') || 'Customer';
+
+    const orderDate = new Date(order.createdAt).toISOString().split('T')[0];
 
     const orderPayload = {
       order_id: order.id,
-      order_date: order.createdAt.toISOString().split('T')[0],
+      order_date: orderDate,
       pickup_location: 'Primary', // Replace with actual pickup location name configured in Shiprocket
       billing_customer_name: firstName || 'Guest',
       billing_last_name: lastName || 'Customer',
@@ -48,11 +55,11 @@ export async function POST(request: Request) {
       billing_email: 'customer@example.com', // Placeholder - real app should capture email
       billing_phone: order.customerPhone,
       shipping_is_billing: true,
-      order_items: order.items.map(item => ({
-        name: item.product.name,
+      order_items: itemsRes.rows.map((item: any) => ({
+        name: item.productName,
         sku: item.productId,
         units: item.quantity,
-        selling_price: item.priceAtTime.toString(),
+        selling_price: item.priceAtTime?.toString() || '0',
       })),
       payment_method: 'Prepaid' as const, // For now, assume Prepaid
       shipping_charges: order.shippingCost || 0,
@@ -73,12 +80,9 @@ export async function POST(request: Request) {
     const shiprocketShipmentId = shiprocketResponse.shipment_id?.toString();
 
     // Update DB
-    await db.order.update({
-      where: { id: orderId },
-      data: {
-        shiprocketOrderId,
-        shiprocketShipmentId,
-      }
+    await db.execute({
+      sql: 'UPDATE orders SET shiprocketOrderId = ?, shiprocketShipmentId = ? WHERE id = ?',
+      args: [shiprocketOrderId || null, shiprocketShipmentId || null, orderId]
     });
 
     return NextResponse.json({ success: true, shiprocketOrderId, shiprocketShipmentId });

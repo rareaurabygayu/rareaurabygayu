@@ -9,7 +9,7 @@ export default function StorageIndicator() {
     totalBytes: number;
     limitBytes: number;
     usedPercentage: number;
-    fileCount: number;
+    fileCount: number | string;
     configured: boolean;
   } | null>(null);
   const [loading, setLoading] = useState(true);
@@ -30,7 +30,7 @@ export default function StorageIndicator() {
     return (
       <div className={styles.statCard}>
         <div className={styles.statHeader}>
-          <h3>Storage (Firebase)</h3>
+          <h3>Storage (Cloudinary)</h3>
           <div className={styles.statIcon}><HardDrive size={20} /></div>
         </div>
         <p className={styles.statValue}>...</p>
@@ -42,12 +42,12 @@ export default function StorageIndicator() {
     return (
       <div className={styles.statCard}>
         <div className={styles.statHeader}>
-          <h3>Storage (Firebase)</h3>
+          <h3>Storage (Cloudinary)</h3>
           <div className={styles.statIcon}><HardDrive size={20} /></div>
         </div>
         <p className={styles.statValue}>Not Configured</p>
         <span className={`${styles.trend} ${styles.negative}`}>
-          Add Firebase credentials
+          Add Cloudinary credentials
         </span>
       </div>
     );
@@ -64,7 +64,7 @@ export default function StorageIndicator() {
   return (
     <div className={styles.statCard}>
       <div className={styles.statHeader}>
-        <h3>Storage (Firebase)</h3>
+        <h3>Storage (Cloudinary)</h3>
         <div className={styles.statIcon}><HardDrive size={20} /></div>
       </div>
       <p className={styles.statValue}>{formatBytes(stats.totalBytes)}</p>
@@ -77,7 +77,7 @@ export default function StorageIndicator() {
         }} />
       </div>
       <span className={`${styles.trend} ${styles.neutral}`} style={{ display: "block", marginTop: "8px" }}>
-        {stats.fileCount} files • {stats.usedPercentage.toFixed(1)}% of 5GB used
+        {stats.fileCount !== "N/A" && `${stats.fileCount} files • `}{stats.usedPercentage.toFixed(4)}% of 25GB used
       </span>
     </div>
   );

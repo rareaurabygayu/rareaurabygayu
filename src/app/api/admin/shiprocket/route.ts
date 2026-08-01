@@ -60,7 +60,7 @@ export async function POST(request: Request) {
     const orderPayload = {
       order_id: order.id,
       order_date: orderDate,
-      pickup_location: 'Primary', // Replace with actual pickup location name configured in Shiprocket
+      pickup_location: 'burhanagar near new water tank', // Exact pickup location name from Shiprocket account
       billing_customer_name: firstName || 'Guest',
       billing_last_name: lastName || 'Customer',
       billing_address: order.shippingAddress || 'Not Provided',

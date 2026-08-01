@@ -131,7 +131,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState('description');
   const [toastVisible, setToastVisible] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart, setIsCheckingOut } = useCart();
 
   const breadcrumb = useScrollReveal();
   const mainImage = useScrollReveal();
@@ -152,6 +152,17 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
     });
     setToastVisible(true);
     setTimeout(() => setToastVisible(false), 2800);
+  };
+
+  const handleBuyNow = () => {
+    addToCart({
+      id: product.id,
+      name: product.title,
+      price: product.priceNum,
+      image: product.images[0],
+      quantity: quantity,
+    });
+    setIsCheckingOut(true);
   };
 
   return (
@@ -257,7 +268,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
               Add to Cart
             </button>
 
-            <button className={styles.buyNow}>Buy it now</button>
+            <button className={styles.buyNow} onClick={handleBuyNow}>Buy Now</button>
 
             <motion.div
               ref={tabs.ref}

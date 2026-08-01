@@ -65,7 +65,7 @@ export default function Footer() {
         viewport={{ once: true }}
       >
         <motion.div variants={itemVariants} className={styles.footerColumn}>
-          <Image src="/rare-aura-logo.png" alt="Rare Aura" width={180} height={60} style={{ objectFit: 'contain', marginBottom: '20px' }} />
+          <Image src="/rare-aura-logo.png" alt="Rare Aura" width={120} height={120} style={{ objectFit: 'contain', marginBottom: '20px' }} />
           <p>Your one-stop destination for exquisite pearls and jewelry.</p>
           <div className={styles.socialIcons}>
             <a href="#" aria-label="Facebook"><Facebook size={20} /></a>

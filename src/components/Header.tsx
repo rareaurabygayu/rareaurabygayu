@@ -61,8 +61,8 @@ export default function Header() {
         <div className={`container ${styles.headerInner}`}>
 
           <div className={styles.logo}>
-            <Link href="/">
-              <Image src={logoUrl} alt="Rare Aura" width={220} height={65} style={{ objectFit: 'contain', maxWidth: '100%', height: 'auto', maxHeight: '65px' }} />
+            <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
+              <Image src={logoUrl} alt="Rare Aura" width={80} height={80} style={{ objectFit: 'contain', maxWidth: '100%', height: 'auto' }} />
             </Link>
           </div>
 

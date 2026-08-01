@@ -10,17 +10,20 @@ interface ScrollRevealOptions {
 export function useScrollReveal({ amount = 0.08, once = true }: ScrollRevealOptions = {}) {
   const ref = useRef<any>(null);
   const [inView, setInView] = useState(false);
-  const [isReady, setIsReady] = useState(false);
+  const [isReady, setIsReady] = useState(() => {
+    if (typeof window !== "undefined") {
+      return sessionStorage.getItem("rareAuraReady") === "1";
+    }
+    return false;
+  });
 
   useEffect(() => {
-    if (typeof window !== "undefined" && sessionStorage.getItem("rareAuraReady") === "1") {
-      setIsReady(true);
-    } else {
+    if (!isReady) {
       const handleReady = () => setIsReady(true);
       window.addEventListener("rareAuraReady", handleReady);
       return () => window.removeEventListener("rareAuraReady", handleReady);
     }
-  }, []);
+  }, [isReady]);
 
   useEffect(() => {
     if (!isReady || !ref.current) return;
@@ -32,7 +35,7 @@ export function useScrollReveal({ amount = 0.08, once = true }: ScrollRevealOpti
       } else if (!once) {
         setInView(false);
       }
-    }, { threshold: amount, rootMargin: "0px" });
+    }, { threshold: 0, rootMargin: "-20px 0px" });
     
     observer.observe(ref.current);
     return () => observer.disconnect();

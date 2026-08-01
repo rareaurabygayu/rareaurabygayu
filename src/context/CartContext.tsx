@@ -17,6 +17,8 @@ type CartContextType = {
   updateQuantity: (id: string, quantity: number) => void;
   isCartOpen: boolean;
   setIsCartOpen: (isOpen: boolean) => void;
+  isCheckingOut: boolean;
+  setIsCheckingOut: (isCheckingOut: boolean) => void;
   cartTotal: number;
   clearCart: () => void;
 };
@@ -26,6 +28,7 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -87,6 +90,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQuantity,
         isCartOpen,
         setIsCartOpen,
+        isCheckingOut,
+        setIsCheckingOut,
         cartTotal,
         clearCart,
       }}

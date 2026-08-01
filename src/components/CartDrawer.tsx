@@ -6,10 +6,9 @@ import Image from "next/image";
 import { useState } from "react";
 
 export default function CartDrawer() {
-  const { items, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, cartTotal, clearCart } = useCart();
+  const { items, isCartOpen, setIsCartOpen, removeFromCart, updateQuantity, cartTotal, clearCart, isCheckingOut, setIsCheckingOut } = useCart();
   const totalItems = items.reduce((total, item) => total + item.quantity, 0);
 
-  const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [customerDetails, setCustomerDetails] = useState({ name: '', phone: '', address: '', pincode: '', city: '', state: '' });
   const [shippingOptions, setShippingOptions] = useState<any[]>([]);
   const [selectedShippingId, setSelectedShippingId] = useState<string>('');

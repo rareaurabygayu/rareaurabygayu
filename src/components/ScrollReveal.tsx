@@ -13,17 +13,20 @@ interface ScrollRevealProps {
 export default function ScrollReveal({ children, delay = 0, y = 40, className = "" }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [isReady, setIsReady] = useState(false);
+  const [isReady, setIsReady] = useState(() => {
+    if (typeof window !== "undefined") {
+      return sessionStorage.getItem("rareAuraReady") === "1";
+    }
+    return false;
+  });
 
   useEffect(() => {
-    if (typeof window !== "undefined" && sessionStorage.getItem("rareAuraReady") === "1") {
-      setIsReady(true);
-    } else {
+    if (!isReady) {
       const handleReady = () => setIsReady(true);
       window.addEventListener("rareAuraReady", handleReady);
       return () => window.removeEventListener("rareAuraReady", handleReady);
     }
-  }, []);
+  }, [isReady]);
 
   useEffect(() => {
     if (!isReady || !ref.current) return;
@@ -33,7 +36,7 @@ export default function ScrollReveal({ children, delay = 0, y = 40, className = 
         setIsVisible(true);
         observer.disconnect();
       }
-    }, { threshold: 0.05, rootMargin: "0px" });
+    }, { threshold: 0, rootMargin: "-20px 0px" });
     
     observer.observe(ref.current);
     return () => observer.disconnect();

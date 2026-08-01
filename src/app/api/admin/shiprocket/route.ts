@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     }
 
     const orderRes = await db.execute({
-      sql: 'SELECT * FROM orders WHERE id = ?',
+      sql: 'SELECT * FROM "Order" WHERE id = ?',
       args: [orderId]
     });
     const order: any = orderRes.rows[0];
@@ -27,8 +27,8 @@ export async function POST(request: Request) {
     const itemsRes = await db.execute({
       sql: `
         SELECT oi.*, p.name as productName 
-        FROM order_items oi
-        JOIN products p ON p.id = oi.productId
+        FROM "OrderItem" oi
+        JOIN "Product" p ON p.id = oi.productId
         WHERE oi.orderId = ?
       `,
       args: [orderId]
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
 
     // Update DB
     await db.execute({
-      sql: 'UPDATE orders SET shiprocketOrderId = ?, shiprocketShipmentId = ? WHERE id = ?',
+      sql: 'UPDATE "Order" SET shiprocketOrderId = ?, shiprocketShipmentId = ? WHERE id = ?',
       args: [shiprocketOrderId || null, shiprocketShipmentId || null, orderId]
     });
 

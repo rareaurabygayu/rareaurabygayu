@@ -41,6 +41,22 @@ export async function POST(request: Request) {
 
     const orderDate = new Date(order.createdAt).toISOString().split('T')[0];
 
+    let city = order.customerCity;
+    let state = order.customerState;
+
+    if (!city || !state || city === 'Unknown' || state === 'Unknown') {
+      try {
+        const pinRes = await fetch(`https://api.postalpincode.in/pincode/${order.customerPincode}`);
+        const pinData = await pinRes.json();
+        if (pinData && pinData[0]?.Status === 'Success') {
+          city = pinData[0].PostOffice[0].District || pinData[0].PostOffice[0].Region;
+          state = pinData[0].PostOffice[0].State;
+        }
+      } catch (e) {
+        console.error('Failed to fetch pincode details', e);
+      }
+    }
+
     const orderPayload = {
       order_id: order.id,
       order_date: orderDate,
@@ -48,9 +64,9 @@ export async function POST(request: Request) {
       billing_customer_name: firstName || 'Guest',
       billing_last_name: lastName || 'Customer',
       billing_address: order.shippingAddress || 'Not Provided',
-      billing_city: order.customerCity || 'Unknown', 
-      billing_pincode: order.customerPincode || '000000', 
-      billing_state: order.customerState || 'Unknown',
+      billing_city: city || 'New Delhi', 
+      billing_pincode: order.customerPincode || '110001', 
+      billing_state: state || 'Delhi',
       billing_country: 'India',
       billing_email: 'customer@example.com', // Placeholder - real app should capture email
       billing_phone: order.customerPhone,

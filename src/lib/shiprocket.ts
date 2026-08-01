@@ -86,7 +86,7 @@ export async function createShiprocketOrder(orderPayload: ShiprocketOrderPayload
 
   const responseData = await response.json();
 
-  if (!response.ok) {
+  if (!response.ok || (responseData.status_code !== undefined && responseData.status_code !== 1)) {
     throw new Error(`Failed to create order in Shiprocket: ${JSON.stringify(responseData)}`);
   }
 

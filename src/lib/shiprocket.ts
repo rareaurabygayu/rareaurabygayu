@@ -75,7 +75,7 @@ export interface ShiprocketOrderPayload {
 export async function createShiprocketOrder(orderPayload: ShiprocketOrderPayload) {
   const token = await getShiprocketToken();
 
-  const response = await fetch('https://apiv2.shiprocket.in/v1/external/orders/create/ad-hoc', {
+  const response = await fetch('https://apiv2.shiprocket.in/v1/external/orders/create/adhoc', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

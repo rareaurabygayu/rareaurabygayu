@@ -38,7 +38,14 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    
+
+    // Remove any OrderItem references first to satisfy FK constraint (onDelete: Restrict)
+    await db.execute({
+      sql: "DELETE FROM OrderItem WHERE productId = ?",
+      args: [id]
+    });
+
+    // Now safely hard-delete the product
     await db.execute({
       sql: "DELETE FROM Product WHERE id = ?",
       args: [id]
@@ -48,10 +55,11 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
     revalidatePath("/shop");
     revalidatePath("/collections");
     revalidatePath("/products");
-    
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Failed to delete product:", error);
     return NextResponse.json({ error: "Failed to delete product" }, { status: 500 });
   }
 }
+

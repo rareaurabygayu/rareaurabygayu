@@ -108,7 +108,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
             }
 
             const finalImages = dbImages.length > 0 
-              ? [...dbImages, ...staticDetails.images.slice(dbImages.length)] 
+              ? dbImages
               : staticDetails.images;
 
             setProduct({

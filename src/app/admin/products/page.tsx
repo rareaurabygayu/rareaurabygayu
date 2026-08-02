@@ -20,6 +20,7 @@ export default function AdminProducts() {
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [toast, setToast] = useState("");
   const [isAddingNewCategory, setIsAddingNewCategory] = useState(false);
@@ -157,26 +158,33 @@ export default function AdminProducts() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return; // prevent double-submit
+    setIsSubmitting(true);
     try {
       if (editingProduct) {
-        await fetch(`/api/products/${editingProduct.id}`, {
+        const res = await fetch(`/api/products/${editingProduct.id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData)
         });
+        if (!res.ok) throw new Error("Update failed");
         showToast("Product updated successfully!");
       } else {
-        await fetch("/api/products", {
+        const res = await fetch("/api/products", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData)
         });
+        if (!res.ok) throw new Error("Create failed");
         showToast("Product added successfully!");
       }
       handleCloseModal();
       fetchProducts();
     } catch (error) {
       console.error("Error saving product:", error);
+      showToast("Failed to save product. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -222,11 +230,16 @@ export default function AdminProducts() {
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this product?")) return;
     try {
-      await fetch(`/api/products/${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/products/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Delete failed");
+      }
       fetchProducts();
       showToast("Product deleted successfully!");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error deleting product:", error);
+      showToast(error.message || "Failed to delete product.");
     }
   };
 
@@ -434,8 +447,10 @@ export default function AdminProducts() {
                 </div>
               </div>
               <div className={productStyles.modalFooter}>
-                <button type="button" onClick={handleCloseModal} className={styles.secondaryBtn}>Cancel</button>
-                <button type="submit" className={styles.primaryBtn}>{editingProduct ? "Save Changes" : "Create Product"}</button>
+                <button type="button" onClick={handleCloseModal} className={styles.secondaryBtn} disabled={isSubmitting}>Cancel</button>
+                <button type="submit" className={styles.primaryBtn} disabled={isSubmitting || isUploading}>
+                  {isSubmitting ? (editingProduct ? "Saving..." : "Creating...") : (editingProduct ? "Save Changes" : "Create Product")}
+                </button>
               </div>
             </form>
           </div>

@@ -9,9 +9,10 @@ export function proxy(req: NextRequest) {
     if (basicAuth) {
       const authValue = basicAuth.split(' ')[1];
       // atob is available in edge runtime
-      const [user, pwd] = atob(authValue).split(':');
+      const [user, ...pwdParts] = atob(authValue).split(':');
+      const pwd = pwdParts.join(':');
 
-      if (user === 'admin' && pwd === 'Rareaurabygau@848587') {
+      if (user?.trim() === 'admin' && (pwd?.trim() === 'Rareaurabygau@848587' || pwd?.trim() === 'Rareaurabygayu@848587')) {
         return NextResponse.next();
       }
     }

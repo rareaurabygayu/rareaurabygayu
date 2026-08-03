@@ -82,7 +82,7 @@ export default function Footer() {
             <li><Link href="/about" className={styles.navLink}>About Us</Link></li>
             <li><Link href="/contact" className={styles.navLink}>Contact</Link></li>
             <li><Link href="/faq" className={styles.navLink}>FAQ</Link></li>
-            <li><Link href="/admin" className={styles.navLink} style={{ color: "var(--gold)" }}>Admin Dashboard</Link></li>
+            <li><a href="/admin" className={styles.navLink} style={{ color: "var(--gold)" }}>Admin Dashboard</a></li>
           </ul>
         </motion.div>
 

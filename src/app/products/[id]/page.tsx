@@ -2,6 +2,8 @@ import { getProducts } from "@/lib/getProducts";
 import ProductClient from "./ProductClient";
 import { notFound } from "next/navigation";
 
+export const dynamic = 'force-dynamic';
+
 // Static details/descriptions — only used as fallback for content not stored in DB
 const STATIC_DETAILS: Record<string, { description: string; details: string[]; images: string[] }> = {
   "1": {

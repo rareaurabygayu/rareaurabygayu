@@ -11,7 +11,7 @@ export function proxy(req: NextRequest) {
       // atob is available in edge runtime
       const [user, pwd] = atob(authValue).split(':');
 
-      if (user === 'admin' && pwd === 'password') {
+      if (user === 'admin' && pwd === 'Rareaurabygau@848587') {
         return NextResponse.next();
       }
     }

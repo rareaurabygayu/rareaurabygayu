@@ -120,7 +120,7 @@ export default function AdminOrders() {
                         <div style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.6)" }}>{order.customerPhone}</div>
                       </td>
                       <td>{new Date(order.createdAt).toLocaleDateString()}</td>
-                      <td>${Number(order.totalAmount).toFixed(2)}</td>
+                      <td>₹{Number(order.totalAmount).toLocaleString("en-IN")}</td>
                       <td>
                         <span className={`${styles.badge} ${
                           order.status === "PENDING" ? styles.badgeProcessing :
@@ -155,7 +155,7 @@ export default function AdminOrders() {
                                 {order.items.map(item => (
                                   <li key={item.id} style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "8px" }}>
                                     <span>{item.quantity}x {item.product?.name || "Unknown Product"}</span>
-                                    <span>${(item.quantity * item.priceAtTime).toFixed(2)}</span>
+                                    <span>₹{(item.quantity * item.priceAtTime).toLocaleString("en-IN")}</span>
                                   </li>
                                 ))}
                               </ul>

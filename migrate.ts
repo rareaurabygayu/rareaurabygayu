@@ -11,7 +11,7 @@ async function migrate() {
   console.log("Starting migration...");
   
   // 1. Get all tables and their creation SQL
-  const tables = localDb.prepare("SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all();
+  const tables = localDb.prepare("SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").all() as any[];
   
   // Create all tables first to avoid foreign key issues
   for (const table of tables) {
@@ -19,7 +19,7 @@ async function migrate() {
     try {
       console.log(`Creating table: ${table.name}`);
       await remoteDb.execute(table.sql);
-    } catch (e) {
+    } catch (e: any) {
       console.log(`Table ${table.name} might already exist or error:`, e.message);
     }
   }
@@ -38,7 +38,7 @@ async function migrate() {
   // Insert data
   for (const tableName of tableOrder) {
     // 2. Fetch all data for this table
-    const rows = localDb.prepare(`SELECT * FROM "${tableName}"`).all();
+    const rows = localDb.prepare(`SELECT * FROM "${tableName}"`).all() as any[];
     console.log(`Found ${rows.length} rows in ${tableName}.`);
     
     // 3. Insert into remote

@@ -213,10 +213,7 @@ export default function AntiTarnishSection() {
 
 
 
-                    {/* Add to Cart Button */}
-                    <button className={styles.cartButton} aria-label="Add to cart">
-                      <ShoppingCart size={20} color="#fff" />
-                    </button>
+
                   </motion.div>
                 </AnimatePresence>
               </motion.div>

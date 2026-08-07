@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, Fragment } from "react";
+import Image from "next/image";
 import { Search, Filter, ShoppingBag, ChevronDown, ChevronUp } from "lucide-react";
 import styles from "../admin.module.css";
 
@@ -11,6 +12,7 @@ type OrderItem = {
   product: {
     name: string;
     category: string;
+    imageUrl: string | null;
   };
 };
 
@@ -151,11 +153,24 @@ export default function AdminOrders() {
                           <div style={{ display: "flex", gap: "32px", fontSize: "0.9rem" }}>
                             <div style={{ flex: 1 }}>
                               <h4 style={{ color: "var(--gold)", marginBottom: "12px", fontSize: "0.95rem" }}>Order Items</h4>
-                              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+                              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
                                 {order.items.map(item => (
-                                  <li key={item.id} style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "8px" }}>
-                                    <span>{item.quantity}x {item.product?.name || "Unknown Product"}</span>
-                                    <span>₹{(item.quantity * item.priceAtTime).toLocaleString("en-IN")}</span>
+                                  <li key={item.id} style={{ display: "flex", alignItems: "center", gap: "12px", borderBottom: "1px solid rgba(255,255,255,0.05)", paddingBottom: "10px" }}>
+                                    {/* Product thumbnail */}
+                                    {item.product?.imageUrl ? (
+                                      <div style={{ width: "44px", height: "44px", borderRadius: "6px", overflow: "hidden", flexShrink: 0, position: "relative", border: "1px solid rgba(255,255,255,0.1)" }}>
+                                        <Image src={item.product.imageUrl} alt={item.product?.name || ""} fill style={{ objectFit: "cover" }} unoptimized />
+                                      </div>
+                                    ) : (
+                                      <div style={{ width: "44px", height: "44px", borderRadius: "6px", background: "rgba(212,175,55,0.1)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid rgba(212,175,55,0.2)" }}>
+                                        <ShoppingBag size={18} color="#d4af37" />
+                                      </div>
+                                    )}
+                                    <div style={{ flex: 1 }}>
+                                      <div style={{ fontWeight: 500 }}>{item.product?.name || "Unknown Product"}</div>
+                                      <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)" }}>Qty: {item.quantity}</div>
+                                    </div>
+                                    <span style={{ color: "var(--gold)", fontWeight: 600 }}>₹{(item.quantity * item.priceAtTime).toLocaleString("en-IN")}</span>
                                   </li>
                                 ))}
                               </ul>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, Image as ImageIcon, ShoppingCart, Users, Settings, ArrowLeft, BarChart3, Activity, Truck } from "lucide-react";
+import { LayoutDashboard, Package, Image as ImageIcon, ShoppingCart, Users, Settings, ArrowLeft, BarChart3, Activity, Truck, Star } from "lucide-react";
 import styles from "./layout.module.css";
 import { useState, useEffect } from "react";
 
@@ -24,6 +24,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { name: "Orders", href: "/admin/orders", icon: ShoppingCart },
     { name: "Deliveries", href: "/admin/deliveries", icon: Truck },
     { name: "Customers", href: "/admin/customers", icon: Users },
+    { name: "Reviews", href: "/admin/reviews", icon: Star },
   ];
 
   const getPageTitle = () => {

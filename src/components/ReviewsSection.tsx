@@ -7,7 +7,15 @@ import { motion } from 'framer-motion';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import styles from './ReviewsSection.module.css';
 
-const reviews = [
+type Review = {
+  id: string | number;
+  name: string;
+  text: string;
+  image: string | null;
+  rating: number;
+};
+
+const STATIC_REVIEWS: Review[] = [
   {
     id: 1,
     name: "KRATI",
@@ -32,8 +40,21 @@ const reviews = [
 ];
 
 export default function ReviewsSection() {
+  const [reviews, setReviews] = useState<Review[]>(STATIC_REVIEWS);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/reviews", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.reviews && data.reviews.length > 0) {
+          setReviews(data.reviews);
+        }
+        // If no DB reviews, keep static fallback
+      })
+      .catch(() => {/* keep static */});
+  }, []);
 
   const nextReview = () => {
     setCurrentIndex((prev) => (prev + 1) % reviews.length);

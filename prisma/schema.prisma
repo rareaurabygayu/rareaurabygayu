@@ -91,3 +91,12 @@ model OrderItem {
   quantity    Int
   priceAtTime Float    // The price of the product when it was ordered
 }
+
+model Review {
+  id        String   @id @default(cuid())
+  name      String
+  text      String
+  image     String?
+  rating    Int      @default(5)
+  createdAt DateTime @default(now())
+}

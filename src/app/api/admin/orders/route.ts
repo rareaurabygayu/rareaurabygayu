@@ -11,7 +11,7 @@ export async function GET() {
     
     // 2. Fetch all order items with product details
     const itemsResult = await db.execute(`
-      SELECT oi.*, p.name as productName, p.category as productCategory 
+      SELECT oi.*, p.name as productName, p.category as productCategory, p.imageUrl as productImageUrl
       FROM "OrderItem" oi
       JOIN "Product" p ON oi.productId = p.id
     `);
@@ -27,7 +27,8 @@ export async function GET() {
           ...i,
           product: {
             name: i.productName,
-            category: i.productCategory
+            category: i.productCategory,
+            imageUrl: i.productImageUrl,
           }
         }))
       };

@@ -193,18 +193,6 @@ export default function ShopByCategory() {
                   )
                 ))}
               </AnimatePresence>
-              <div className={styles.shopByCategoryPill}>
-                <div className={styles.pillLeft}>
-                  <span className={styles.pillVendor}>{activeCategory.vendor}</span>
-                  <span className={styles.pillName}>{activeCategory.productName}</span>
-                </div>
-                <div className={styles.pillRight}>
-                  <span className={styles.pillPriceSale}>Rs. {Number(activeCategory.price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                  {activeCategory.originalPrice && (
-                    <span className={styles.pillPriceOriginal}>Rs. {Number(activeCategory.originalPrice).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-                  )}
-                </div>
-              </div>
             </div>
           </motion.div>
         </div>

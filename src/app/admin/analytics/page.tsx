@@ -7,11 +7,13 @@ import { Users, MousePointerClick, Eye, TrendingUp, Circle } from 'lucide-react'
 export default function AnalyticsPage() {
   const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [timeframe, setTimeframe] = useState('7d');
 
   useEffect(() => {
     const fetchStats = async () => {
+      setLoading(true);
       try {
-        const res = await fetch('/api/analytics/stats');
+        const res = await fetch(`/api/analytics/stats?timeframe=${timeframe}`);
         const data = await res.json();
         setStats(data);
       } catch (err) {
@@ -21,9 +23,9 @@ export default function AnalyticsPage() {
       }
     };
     fetchStats();
-  }, []);
+  }, [timeframe]);
 
-  if (loading) {
+  if (loading && !stats) {
     return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Premium Analytics...</div>;
   }
 
@@ -31,13 +33,26 @@ export default function AnalyticsPage() {
     return <div style={{ padding: '50px', textAlign: 'center', color: 'red' }}>Failed to load analytics data.</div>;
   }
 
-  const { topPages, topClicks, sessions, trafficLast7Days } = stats;
+  const { topPages, topClicks, sessions, trafficChart } = stats;
 
   return (
     <div style={{ padding: '40px', maxWidth: '1400px', margin: '0 auto', background: '#f8f9fa', minHeight: '100vh' }}>
-      <div style={{ marginBottom: '40px' }}>
-        <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1a0b2e', margin: '0 0 10px 0' }}>Web Analytics</h1>
-        <p style={{ color: '#666', fontSize: '16px', margin: 0 }}>Deep insights into your website traffic and user engagement.</p>
+      <div style={{ marginBottom: '40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div>
+          <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1a0b2e', margin: '0 0 10px 0' }}>Web Analytics</h1>
+          <p style={{ color: '#666', fontSize: '16px', margin: 0 }}>Deep insights into your website traffic and user engagement.</p>
+        </div>
+        <div>
+          <select 
+            value={timeframe} 
+            onChange={(e) => setTimeframe(e.target.value)}
+            style={{ padding: '10px 16px', borderRadius: '8px', border: '1px solid #ddd', background: '#fff', fontSize: '14px', fontWeight: 600, color: '#1a0b2e', cursor: 'pointer', outline: 'none' }}
+          >
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+            <option value="all">All Time</option>
+          </select>
+        </div>
       </div>
 
       {/* KPI Cards */}
@@ -69,12 +84,12 @@ export default function AnalyticsPage() {
           <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '20px', height: '20px' }}>
             <span style={{ position: 'absolute', width: '8px', height: '8px', backgroundColor: '#10b981', borderRadius: '50%', boxShadow: '0 0 10px 2px rgba(16, 185, 129, 0.5)' }}></span>
           </span>
-          Real-Time Traffic (Last 7 Days)
+          Traffic Trend ({timeframe === '7d' ? 'Last 7 Days' : timeframe === '30d' ? 'Last 30 Days' : 'All Time'})
         </h3>
         
         <div style={{ height: '350px' }}>
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={trafficLast7Days} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+            <AreaChart data={trafficChart} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorTraffic" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#eab308" stopOpacity={0.3}/>

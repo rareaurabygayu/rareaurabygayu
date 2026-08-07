@@ -242,21 +242,48 @@ export default function CartDrawer() {
                 </div>
               )}
 
+              {/* ── Order Summary Bill ── */}
               <div className={styles.checkoutSummary}>
+                <div style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "1px", color: "rgba(255,255,255,0.4)", textTransform: "uppercase", marginBottom: "12px" }}>Order Summary</div>
+
+                {/* Items breakdown */}
+                {items.map(item => (
+                  <div key={item.id} className={styles.summaryLine} style={{ fontSize: "13px", color: "rgba(255,255,255,0.65)" }}>
+                    <span>{item.name} × {item.quantity}</span>
+                    <span>₹{(item.price * item.quantity).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                  </div>
+                ))}
+
+                <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", margin: "12px 0" }} />
+
+                {/* Subtotal */}
                 <div className={styles.summaryLine}>
                   <span>Subtotal</span>
-                  <span>₹{cartTotal.toFixed(2)}</span>
+                  <span>₹{cartTotal.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                 </div>
-                {selectedShippingId && (
-                  <div className={styles.summaryLine}>
-                    <span>Shipping</span>
-                    <span>₹{shippingOptions.find(o => o.id.toString() === selectedShippingId)?.rate || 0}</span>
-                  </div>
+
+                {/* Shipping */}
+                <div className={styles.summaryLine}>
+                  <span>Shipping</span>
+                  {selectedShippingId ? (
+                    <span style={{ color: "#4ade80" }}>
+                      ₹{(shippingOptions.find(o => o.id.toString() === selectedShippingId)?.rate || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                    </span>
+                  ) : (
+                    <span style={{ color: "rgba(255,255,255,0.4)", fontStyle: "italic", fontSize: "12px" }}>Enter PIN to calculate</span>
+                  )}
+                </div>
+
+                {/* Grand Total */}
+                <div style={{ borderTop: "1px solid rgba(212,175,55,0.3)", margin: "12px 0 0 0", paddingTop: "12px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span style={{ fontWeight: 700, fontSize: "15px", color: "#f0e6d3" }}>Total Amount</span>
+                  <span style={{ fontWeight: 800, fontSize: "18px", color: "#d4af37" }}>
+                    ₹{(cartTotal + (selectedShippingId ? (shippingOptions.find(o => o.id.toString() === selectedShippingId)?.rate || 0) : 0)).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                  </span>
+                </div>
+                {!selectedShippingId && (
+                  <p style={{ fontSize: "11px", color: "rgba(255,255,255,0.35)", margin: "6px 0 0 0", textAlign: "right" }}>* Shipping will be added after PIN check</p>
                 )}
-                <div className={styles.summaryLine} style={{ fontWeight: 'bold', borderTop: '1px solid #333', paddingTop: '8px', marginTop: '8px' }}>
-                  <span>Total Amount</span>
-                  <span>₹{(cartTotal + (selectedShippingId ? (shippingOptions.find(o => o.id.toString() === selectedShippingId)?.rate || 0) : 0)).toFixed(2)}</span>
-                </div>
               </div>
 
               <div className={styles.checkoutActions}>

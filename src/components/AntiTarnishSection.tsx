@@ -211,21 +211,7 @@ export default function AntiTarnishSection() {
                       </span>
                     </div>
 
-                    {/* Product Info Pill */}
-                    <div className={styles.infoPill}>
-                      <div className={styles.pillLeft}>
-                        <span className={styles.vendor}>{currentProduct.vendor}</span>
-                        <span className={styles.name}>{currentProduct.name}</span>
-                      </div>
-                      <div className={styles.pillRight}>
-                        <span className={styles.currencyLabel}>Rs.</span>
-                        <span className={styles.price}>{currentProduct.price.toFixed(2)}</span>
-                        <span className={styles.originalPriceWrapper}>
-                          <span className={styles.currencyLabelSmall}>Rs.</span>
-                          <span className={styles.originalPrice}>{currentProduct.originalPrice.toFixed(2)}</span>
-                        </span>
-                      </div>
-                    </div>
+
 
                     {/* Add to Cart Button */}
                     <button className={styles.cartButton} aria-label="Add to cart">

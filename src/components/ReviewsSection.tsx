@@ -157,13 +157,15 @@ export default function ReviewsSection() {
                     animate={{ opacity: isActive || isNext ? 1 : 0 }}
                     transition={{ duration: 0.5 }}
                   >
-                    <Image 
-                      src={review.image} 
-                      alt={`Review by ${review.name}`}
-                      fill
-                      style={{ objectFit: 'cover' }}
-                      unoptimized
-                    />
+                    {review.image && (
+                      <Image 
+                        src={review.image} 
+                        alt={`Review by ${review.name}`}
+                        fill
+                        style={{ objectFit: 'cover' }}
+                        unoptimized
+                      />
+                    )}
                   </motion.div>
                 );
               })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 import { useState, useEffect, useRef } from "react";
 import { Plus, Edit2, Trash2, Star, MessageSquare, X, Check, Upload, ImageIcon } from "lucide-react";
 import Image from "next/image";
@@ -114,7 +115,7 @@ export default function AdminReviews() {
   };
 
   return (
-    <div className={styles.dashboard}>
+    <FadeUp delay={0.1} className={styles.dashboard}>
       <header className={styles.header}>
         <h1>Reviews Management</h1>
         <button className={styles.primaryBtn} onClick={openAdd}>
@@ -264,6 +265,7 @@ export default function AdminReviews() {
 
       {/* Toast */}
       {toast && <div className={styles.toast}><Check size={16} /> {toast}</div>}
-    </div>
+    </FadeUp>
   );
 }
+

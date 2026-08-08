@@ -1,5 +1,6 @@
 'use client';
 
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 import { useEffect, useState } from 'react';
 import { AreaChart, Area, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Cell } from 'recharts';
 import { Users, MousePointerClick, Eye, TrendingUp, Circle } from 'lucide-react';
@@ -36,7 +37,8 @@ export default function AnalyticsPage() {
   const { topPages, topClicks, sessions, trafficChart } = stats;
 
   return (
-    <div style={{ padding: '40px', maxWidth: '1400px', margin: '0 auto', background: '#f8f9fa', minHeight: '100vh' }}>
+    <FadeUp delay={0.1}>
+      <div style={{ padding: '40px', maxWidth: '1400px', margin: '0 auto', background: '#f8f9fa', minHeight: '100vh' }}>
       <div style={{ marginBottom: '40px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <h1 style={{ fontSize: '32px', fontWeight: 'bold', color: '#1a0b2e', margin: '0 0 10px 0' }}>Web Analytics</h1>
@@ -169,6 +171,8 @@ export default function AnalyticsPage() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </FadeUp>
   );
 }
+

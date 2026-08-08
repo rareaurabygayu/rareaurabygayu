@@ -9,6 +9,16 @@ jest.mock('@/lib/prisma', () => ({
   },
 }));
 
+// Mock next/server
+jest.mock('next/server', () => ({
+  NextResponse: {
+    json: (body: any, init?: any) => ({
+      status: init?.status || 200,
+      json: async () => body,
+    }),
+  },
+}));
+
 describe('API Route: /api/products', () => {
   afterEach(() => {
     jest.clearAllMocks();

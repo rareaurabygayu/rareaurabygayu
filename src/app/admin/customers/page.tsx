@@ -1,3 +1,4 @@
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 import db from "@/lib/prisma";
 import { Download, Users } from "lucide-react";
 import styles from "../admin.module.css";
@@ -11,7 +12,7 @@ export default async function CustomersAdminPage() {
   const customers = result.rows as any[];
 
   return (
-    <div className={styles.dashboard}>
+    <FadeUp delay={0.1} className={styles.dashboard}>
       <header className={styles.header}>
         <h1>Customers</h1>
         <button className={styles.secondaryBtn}>
@@ -60,6 +61,7 @@ export default async function CustomersAdminPage() {
           </table>
         </div>
       </div>
-    </div>
+    </FadeUp>
   );
 }
+

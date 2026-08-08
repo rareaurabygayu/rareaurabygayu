@@ -1,5 +1,6 @@
 "use client";
 
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 import { useEffect, useState, Fragment } from "react";
 import Image from "next/image";
 import { Search, Filter, ShoppingBag, ChevronDown, ChevronUp } from "lucide-react";
@@ -54,7 +55,7 @@ export default function AdminOrders() {
   };
 
   return (
-    <div className={styles.dashboard}>
+    <FadeUp delay={0.1} className={styles.dashboard}>
       <header className={styles.header}>
         <h1>Orders Management</h1>
         <div style={{ display: "flex", gap: "12px" }}>
@@ -211,6 +212,7 @@ export default function AdminOrders() {
           </table>
         </div>
       </div>
-    </div>
+    </FadeUp>
   );
 }
+

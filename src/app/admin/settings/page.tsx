@@ -1,5 +1,6 @@
 "use client";
 
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 import { useState } from "react";
 import { Save, Store, MessageSquare, Check } from "lucide-react";
 import styles from "../admin.module.css";
@@ -18,7 +19,7 @@ export default function AdminSettings() {
   };
 
   return (
-    <div className={styles.dashboard}>
+    <FadeUp delay={0.1} className={styles.dashboard}>
       <header className={styles.header}>
         <h1>Store Settings</h1>
         <button className={styles.primaryBtn} onClick={handleSave} disabled={isSaving}>
@@ -79,6 +80,7 @@ export default function AdminSettings() {
           {toast}
         </div>
       )}
-    </div>
+    </FadeUp>
   );
 }
+

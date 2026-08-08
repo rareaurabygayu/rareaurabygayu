@@ -1,5 +1,6 @@
 "use client";
 
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 import { useState, useEffect } from "react";
 import { Plus, Edit2, Trash2, PackageSearch, Check } from "lucide-react";
 import styles from "../admin.module.css";
@@ -244,7 +245,7 @@ export default function AdminProducts() {
   };
 
   return (
-    <div className={styles.dashboard}>
+    <FadeUp delay={0.1} className={styles.dashboard}>
       <header className={styles.header}>
         <h1>Products Management</h1>
         <div style={{ display: "flex", gap: "12px" }}>
@@ -623,6 +624,7 @@ export default function AdminProducts() {
           {toast}
         </div>
       )}
-    </div>
+    </FadeUp>
   );
 }
+

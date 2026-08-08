@@ -1,5 +1,6 @@
 "use client";
 
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 import { useEffect, useState, Fragment } from "react";
 import { Search, Truck, Box, CheckCircle } from "lucide-react";
 import styles from "../admin.module.css";
@@ -79,7 +80,7 @@ export default function AdminDeliveries() {
   );
 
   return (
-    <div className={styles.dashboard}>
+    <FadeUp delay={0.1} className={styles.dashboard}>
       <header className={styles.header}>
         <h1>Deliveries & Shiprocket</h1>
       </header>
@@ -212,6 +213,7 @@ export default function AdminDeliveries() {
           </table>
         </div>
       </div>
-    </div>
+    </FadeUp>
   );
 }
+

@@ -1,5 +1,6 @@
 "use client";
 
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Upload, Check } from "lucide-react";
@@ -226,7 +227,7 @@ export default function AdminImagesPage() {
   }
 
   return (
-    <div className={adminStyles.dashboard}>
+    <FadeUp delay={0.1} className={adminStyles.dashboard}>
       <header className={adminStyles.header}>
         <div>
           <h1>Image Manager</h1>
@@ -256,6 +257,7 @@ export default function AdminImagesPage() {
       })}
 
       {toast && <div className={styles.toast}>{toast}</div>}
-    </div>
+    </FadeUp>
   );
 }
+

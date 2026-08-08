@@ -4,6 +4,7 @@ import FeedManager from "@/components/admin/FeedManager";
 import { DollarSign, ShoppingBag, Users, Activity, FileText, Package } from "lucide-react";
 import Link from "next/link";
 import StorageIndicator from "@/components/admin/StorageIndicator";
+import { FadeUp, StaggerContainer, StaggerItem, HoverCard } from "@/components/admin/ClientAnimator";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -36,65 +37,77 @@ export default async function AdminDashboard() {
 
   return (
     <div className={styles.dashboard}>
-      <header className={styles.header}>
-        <h1>Dashboard Overview</h1>
-        <button className={styles.primaryBtn}>
-          <FileText size={18} />
-          Generate Report
-        </button>
-      </header>
+      <FadeUp delay={0.1}>
+        <header className={styles.header}>
+          <h1>Dashboard Overview</h1>
+          <button className={styles.primaryBtn}>
+            <FileText size={18} />
+            Generate Report
+          </button>
+        </header>
+      </FadeUp>
 
       {/* ── Stats Grid ── */}
-      <div className={styles.statsGrid}>
-        <div className={styles.statCard}>
-          <div className={styles.statHeader}>
-            <h3>Products</h3>
-            <div className={styles.statIcon}><Package size={20} /></div>
-          </div>
-          <p className={styles.statValue}>{productCount}</p>
-          <span className={`${styles.trend} ${styles.neutral}`}>
-            {totalStock} total units in stock
-          </span>
-        </div>
+      <StaggerContainer className={styles.statsGrid}>
+        <StaggerItem>
+          <HoverCard className={styles.statCard}>
+            <div className={styles.statHeader}>
+              <h3>Products</h3>
+              <div className={styles.statIcon}><Package size={20} /></div>
+            </div>
+            <p className={styles.statValue}>{productCount}</p>
+            <span className={`${styles.trend} ${styles.neutral}`}>
+              {totalStock} total units in stock
+            </span>
+          </HoverCard>
+        </StaggerItem>
 
-        <div className={styles.statCard}>
-          <div className={styles.statHeader}>
-            <h3>Customers</h3>
-            <div className={styles.statIcon}><Users size={20} /></div>
-          </div>
-          <p className={styles.statValue}>{customerCount.toLocaleString("en-IN")}</p>
-          <span className={`${styles.trend} ${customerCount > 0 ? styles.positive : styles.neutral}`}>
-            {customerCount > 0 ? `↑ Registered via chatbot` : "No customers yet"}
-          </span>
-        </div>
+        <StaggerItem>
+          <HoverCard className={styles.statCard}>
+            <div className={styles.statHeader}>
+              <h3>Customers</h3>
+              <div className={styles.statIcon}><Users size={20} /></div>
+            </div>
+            <p className={styles.statValue}>{customerCount.toLocaleString("en-IN")}</p>
+            <span className={`${styles.trend} ${customerCount > 0 ? styles.positive : styles.neutral}`}>
+              {customerCount > 0 ? `↑ Registered via chatbot` : "No customers yet"}
+            </span>
+          </HoverCard>
+        </StaggerItem>
 
-        <div className={styles.statCard}>
-          <div className={styles.statHeader}>
-            <h3>Low Stock Alerts</h3>
-            <div className={styles.statIcon}><Activity size={20} /></div>
-          </div>
-          <p className={styles.statValue}>{lowStockProducts.length}</p>
-          <span className={`${styles.trend} ${lowStockProducts.length > 0 ? styles.negative : styles.positive}`}>
-            {lowStockProducts.length > 0 ? `↓ ${lowStockProducts.length} products need restocking` : "✓ All products well-stocked"}
-          </span>
-        </div>
+        <StaggerItem>
+          <HoverCard className={styles.statCard}>
+            <div className={styles.statHeader}>
+              <h3>Low Stock Alerts</h3>
+              <div className={styles.statIcon}><Activity size={20} /></div>
+            </div>
+            <p className={styles.statValue}>{lowStockProducts.length}</p>
+            <span className={`${styles.trend} ${lowStockProducts.length > 0 ? styles.negative : styles.positive}`}>
+              {lowStockProducts.length > 0 ? `↓ ${lowStockProducts.length} products need restocking` : "✓ All products well-stocked"}
+            </span>
+          </HoverCard>
+        </StaggerItem>
 
-        <div className={styles.statCard}>
-          <div className={styles.statHeader}>
-            <h3>Catalog Health</h3>
-            <div className={styles.statIcon}><ShoppingBag size={20} /></div>
-          </div>
-          <p className={styles.statValue}>{productCount > 0 ? "Active" : "Empty"}</p>
-          <span className={`${styles.trend} ${productCount > 0 ? styles.positive : styles.neutral}`}>
-            {productCount > 0 ? `↑ ${productCount} products live` : "Add products to get started"}
-          </span>
-        </div>
+        <StaggerItem>
+          <HoverCard className={styles.statCard}>
+            <div className={styles.statHeader}>
+              <h3>Catalog Health</h3>
+              <div className={styles.statIcon}><ShoppingBag size={20} /></div>
+            </div>
+            <p className={styles.statValue}>{productCount > 0 ? "Active" : "Empty"}</p>
+            <span className={`${styles.trend} ${productCount > 0 ? styles.positive : styles.neutral}`}>
+              {productCount > 0 ? `↑ ${productCount} products live` : "Add products to get started"}
+            </span>
+          </HoverCard>
+        </StaggerItem>
 
-        <StorageIndicator />
-      </div>
+        <StaggerItem>
+          <StorageIndicator />
+        </StaggerItem>
+      </StaggerContainer>
 
       {/* ── Recent Products Panel ── */}
-      <div className={styles.panel}>
+      <FadeUp delay={0.2} className={styles.panel}>
         <div className={styles.panelHeader}>
           <h2>Recent Products</h2>
           <Link href="/admin/products" className={styles.secondaryBtn}>View All</Link>
@@ -147,7 +160,7 @@ export default async function AdminDashboard() {
             </tbody>
           </table>
         </div>
-      </div>
+      </FadeUp>
 
       {/* ── Low Stock Alert ── */}
       {lowStockProducts.length > 0 && (
